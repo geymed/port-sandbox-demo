@@ -8,3 +8,5 @@ node src/server.mjs
 ```
 
 The page is `http://127.0.0.1:3000/`.
+
+hello from the sandbox agent
