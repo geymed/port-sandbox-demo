@@ -4,16 +4,142 @@
   padding: 2rem 1rem 4rem;
 }
 
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
 .title {
-  margin: 0 0 1rem;
+  margin: 0;
   font-size: 2rem;
 }
 
-.addForm,
-.editForm {
+.sectionTitle {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.addForm {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.addRow,
+.inlineForm,
+.searchRow,
+.editRow {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editForm {
+  display: grid;
   gap: 0.5rem;
   flex: 1;
+}
+
+.fieldLabel {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.projects,
+.data {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.data {
+  margin: 2rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.searchRow {
+  margin-top: 1rem;
+}
+
+.searchRow .input {
+  flex: 1;
+  min-width: 8rem;
+}
+
+.select {
+  padding: 0.5rem;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  max-width: 10rem;
+}
+
+.hint {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.error {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: 0.5rem;
+}
+
+.confirm {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--danger);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.confirmTitle {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex-basis: 100%;
+  order: 3;
+}
+
+.badge {
+  padding: 0.1rem 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+/* Overdue and due-today badges also differ by text, a symbol and the border style. */
+.due_overdue {
+  color: var(--warn);
+  border: 2px solid var(--warn);
+  font-weight: 700;
+}
+
+.due_today {
+  color: var(--text);
+  border: 2px dashed var(--text);
+  font-weight: 700;
+}
+
+.priority_high {
+  color: var(--text);
+  font-weight: 700;
 }
 
 .input {
@@ -39,6 +165,12 @@
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
+  transition: filter 0.15s ease;
+}
+
+.secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .primary {
@@ -133,6 +265,7 @@
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
 }
 
@@ -160,14 +293,17 @@
   border: 0;
 }
 
-@media (max-width: 30rem) {
-  .addForm,
-  .editForm {
-    flex-wrap: wrap;
-  }
+.addRow .input,
+.editRow .input,
+.inlineForm .input {
+  flex: 1;
+  min-width: 8rem;
+}
 
-  .addForm .input,
-  .editForm .input {
+@media (max-width: 30rem) {
+  .addRow .input,
+  .editRow .input,
+  .inlineForm .input {
     flex-basis: 100%;
   }
 }
