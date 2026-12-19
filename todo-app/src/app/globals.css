@@ -8,10 +8,27 @@
   --accent-text: #ffffff;
   --danger: #c92a2a;
   --focus: #f08c00;
+  --warn: #a61e4d;
+  color-scheme: light;
+}
+
+/* Dark values apply when the user chose dark, or when they made no choice and the system is dark. */
+:root[data-theme="dark"] {
+  --bg: #13151c;
+  --surface: #1d2029;
+  --text: #eceef5;
+  --muted: #a3a8ba;
+  --border: #353a4a;
+  --accent: #748ffc;
+  --accent-text: #11131a;
+  --danger: #ff8787;
+  --focus: #ffd43b;
+  --warn: #ff8fab;
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #13151c;
     --surface: #1d2029;
     --text: #eceef5;
@@ -21,6 +38,8 @@
     --accent-text: #11131a;
     --danger: #ff8787;
     --focus: #ffd43b;
+    --warn: #ff8fab;
+    color-scheme: dark;
   }
 }
 
@@ -28,10 +47,6 @@
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-html {
-  color-scheme: light dark;
 }
 
 body {
@@ -45,4 +60,15 @@ body {
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
